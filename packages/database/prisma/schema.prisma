@@ -1,0 +1,114 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ProductCategory {
+  GROCERY
+  BAKERY
+  WELLNESS
+}
+
+enum AppointmentStatus {
+  REQUESTED
+  CONFIRMED
+  CANCELLED
+  COMPLETED
+}
+
+enum PrescriptionStatus {
+  ACTIVE
+  PENDING_REVIEW
+  READY_FOR_PICKUP
+  ARCHIVED
+}
+
+enum MembershipTier {
+  ESSENTIAL
+  COLLECTIVE
+  FOUNDER
+}
+
+model User {
+  id            String         @id @default(cuid())
+  email         String         @unique
+  name          String?
+  membership    Membership?
+  appointments  Appointment[]
+  prescriptions Prescription[]
+  reservations  BakeryReservation[]
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+}
+
+model Membership {
+  id              String         @id @default(cuid())
+  tier            MembershipTier @default(ESSENTIAL)
+  earlyAccess     Boolean        @default(false)
+  priorityBooking Boolean        @default(false)
+  userId          String         @unique
+  user            User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+}
+
+model Product {
+  id              String         @id @default(cuid())
+  slug            String         @unique
+  name            String
+  category        ProductCategory
+  pricePaise      Int
+  imageSrc        String?
+  imageAlt        String?
+  originRegion    String
+  provenanceTitle String
+  provenanceStory String
+  wellnessPairing String?
+  isRare          Boolean        @default(false)
+  reservations    BakeryReservation[]
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+}
+
+model Appointment {
+  id                  String            @id @default(cuid())
+  userId              String
+  user                User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  clinicianName       String
+  reason              String
+  scheduledFor        DateTime
+  calendarProviderRef String?
+  status              AppointmentStatus @default(REQUESTED)
+  createdAt           DateTime          @default(now())
+  updatedAt           DateTime          @updatedAt
+}
+
+model Prescription {
+  id               String             @id @default(cuid())
+  userId           String
+  user             User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  medicationName   String
+  dosage           String
+  prescriber       String
+  status           PrescriptionStatus @default(PENDING_REVIEW)
+  nextRefillDate   DateTime?
+  encryptedPayload String?
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+}
+
+model BakeryReservation {
+  id           String   @id @default(cuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  productId    String
+  product      Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  pickupWindow DateTime
+  quantity     Int      @default(1)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}

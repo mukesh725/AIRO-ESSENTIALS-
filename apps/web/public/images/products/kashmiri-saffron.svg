@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 675" role="img" aria-labelledby="title desc">
+  <title id="title">Kashmiri saffron vial</title>
+  <desc id="desc">A glass vial of crimson saffron strands on alabaster linen.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F9F8F4"/>
+      <stop offset="1" stop-color="#EDE6D8"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="30" stdDeviation="28" flood-color="#171717" flood-opacity=".16"/>
+    </filter>
+  </defs>
+  <rect width="900" height="675" fill="url(#bg)"/>
+  <path d="M103 527c147-55 265-61 392-31 116 27 213 11 302-47v226H103z" fill="#EFEADF"/>
+  <g transform="rotate(-9 450 340)" filter="url(#shadow)">
+    <rect x="313" y="201" width="274" height="252" rx="96" fill="#FDFCF8" opacity=".78" stroke="#CFC6B7" stroke-width="4"/>
+    <rect x="351" y="170" width="198" height="74" rx="30" fill="#D8CFBE" stroke="#BEB29F" stroke-width="4"/>
+    <rect x="386" y="152" width="128" height="40" rx="18" fill="#171717"/>
+    <path d="M359 295c70-28 124-24 187 8" fill="none" stroke="#C99B4A" stroke-width="8" stroke-linecap="round" opacity=".35"/>
+    <g fill="none" stroke-linecap="round">
+      <path d="M374 368c49-67 109-93 181-82" stroke="#9A2F2A" stroke-width="8"/>
+      <path d="M379 390c55-49 111-70 168-63" stroke="#B84535" stroke-width="7"/>
+      <path d="M388 337c40-41 98-59 173-53" stroke="#7B2425" stroke-width="6"/>
+      <path d="M416 407c39-39 85-59 137-61" stroke="#C85B3D" stroke-width="5"/>
+      <path d="M407 301c41-22 86-29 136-21" stroke="#A6685D" stroke-width="5"/>
+    </g>
+    <path d="M378 218c35 18 92 17 143-2" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" opacity=".7"/>
+  </g>
+</svg>
